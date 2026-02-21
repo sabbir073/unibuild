@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import Link from "next/link";
 import Image from "next/image";
 import { Play, Award } from "lucide-react";
 
@@ -9,7 +10,7 @@ const HexFloor = dynamic(() => import("./HexFloor"), { ssr: false });
 export default function HeroSection() {
   return (
     <section id="home" className="relative py-20 lg:py-32 overflow-hidden bg-surface">
-      {/* Three.js Canvas Container — exact same as HTML */}
+      {/* Three.js Canvas Container */}
       <div id="hero-canvas-container">
         <HexFloor />
       </div>
@@ -18,30 +19,31 @@ export default function HeroSection() {
         {/* Left Content */}
         <div className="relative">
           <span className="inline-block py-1 px-3 rounded bg-accent/10 text-accent text-xs font-bold tracking-widest uppercase mb-6">
-            Precision Industrial Flooring
+            Industrial Flooring & Construction Chemicals
           </span>
           <h1 className="text-5xl lg:text-7xl font-bold text-primary mb-6 leading-tight">
-            Engineering <br />
-            <span className="text-accent">Perfection</span> <br />
-            Underfoot.
+            Building <br />
+            <span className="text-accent">Protection</span> <br />
+            Excellence.
           </h1>
           <p className="text-lg text-gray-500 mb-10 leading-relaxed max-w-lg">
-            We specialize in high-performance Epoxy, PU, and Polished Concrete solutions for
-            Bangladesh&apos;s leading industries. Durable, seamless, and built to last.
+            Bangladesh&apos;s leading industrial flooring company. We specialize in Epoxy, PU,
+            Polished Concrete, Waterproofing & Construction Chemical solutions. Quality Products,
+            Professional Services since 2011.
           </p>
-          <div className="flex gap-4">
-            <a
-              href="#services"
+          <div className="flex gap-4 flex-wrap">
+            <Link
+              href="/services"
               className="bg-accent text-white px-8 py-4 rounded font-bold uppercase shadow-lg shadow-orange-500/20 hover:shadow-orange-500/40 hover:-translate-y-1 transition duration-300 tracking-wider"
             >
-              Discover Solutions
-            </a>
-            <a
-              href="#contact"
+              Our Services
+            </Link>
+            <Link
+              href="/contact"
               className="border border-primary text-primary px-8 py-4 rounded font-bold uppercase hover:bg-primary hover:text-white transition duration-300 tracking-wider"
             >
-              Contact Us
-            </a>
+              Get A Quote
+            </Link>
           </div>
         </div>
 
@@ -49,19 +51,14 @@ export default function HeroSection() {
         <div className="relative">
           <div className="absolute -top-10 -right-10 w-64 h-64 bg-accent/20 rounded-full blur-3xl" />
           <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
-            {/* Main image (exact Unsplash from HTML) */}
             <div className="relative w-full h-[500px]">
               <Image
-                src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80"
-                alt="Industrial Factory Floor"
+                src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=2070&auto=format&fit=crop"
+                alt="Industrial Construction Site"
                 fill
                 className="object-cover hover:scale-105 transition duration-700"
+                priority
               />
-            </div>
-
-            {/* Play button — exact CSS class from HTML */}
-            <div className="play-btn-pulse">
-              <Play className="w-8 h-8 ml-1 fill-current" />
             </div>
 
             {/* Gradient overlay */}

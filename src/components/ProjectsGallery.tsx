@@ -1,39 +1,40 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 const projects = [
   {
     id: 1,
-    src: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=2000&auto=format&fit=crop",
-    alt: "Warehouse Epoxy",
+    src: "https://images.unsplash.com/photo-1559252092-7a9cc9ef1933?q=80&w=2070&auto=format&fit=crop",
+    alt: "Warehouse with polished industrial floor",
     category: "Industrial",
-    title: "Pharmaceutical Warehouse",
+    title: "Pharmaceutical Warehouse Epoxy",
     large: true,
   },
   {
     id: 2,
-    src: "https://images.unsplash.com/photo-1595846519845-68e298c2edd8?q=80&w=2000&auto=format&fit=crop",
-    alt: "Car Parking",
-    category: "Commercial",
-    title: "Shopping Mall Parking",
+    src: "https://images.unsplash.com/photo-1565008447742-97f6f38c985c?q=80&w=2069&auto=format&fit=crop",
+    alt: "Chemical treatment plant",
+    category: "Chemical Plant",
+    title: "ETP Protective Coating",
     large: false,
   },
   {
     id: 3,
-    src: "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=2070&auto=format&fit=crop",
-    alt: "Factory Floor",
+    src: "https://images.unsplash.com/photo-1617617558346-d157b6ae0aeb?q=80&w=2070&auto=format&fit=crop",
+    alt: "Concrete floor construction",
     category: "Heavy Industry",
-    title: "Textile Mill Floor",
+    title: "Factory Floor Hardener",
     large: false,
   },
   {
     id: 4,
-    src: "https://images.unsplash.com/photo-1620626011761-996317b8d101?q=80&w=2069&auto=format&fit=crop",
-    alt: "Polished Concrete",
+    src: "https://images.unsplash.com/photo-1562392014-7f146e573dbd?q=80&w=2070&auto=format&fit=crop",
+    alt: "Modern building interior with polished floor",
     category: "Architecture",
-    title: "Start-up Office Polished Concrete",
+    title: "Fair Face Skim Coating",
     large: true,
   },
 ];
@@ -51,15 +52,15 @@ export default function ProjectsGallery() {
             <h2 className="text-4xl font-bold text-primary mt-2">Recent Projects</h2>
             <div className="w-20 h-1 bg-accent mt-4 rounded" />
           </div>
-          <a
-            href="#contact"
+          <Link
+            href="/projects"
             className="hidden md:flex items-center gap-2 text-primary font-bold hover:text-accent transition mt-6 md:mt-0"
           >
             View All Projects <ArrowRight className="w-5 h-5" />
-          </a>
+          </Link>
         </div>
 
-        {/* Masonry grid — exact from HTML: auto-rows-[300px] */}
+        {/* Masonry grid */}
         <div
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
           style={{ gridAutoRows: "300px" }}
@@ -78,7 +79,7 @@ export default function ProjectsGallery() {
                 className="object-cover transform group-hover:scale-110 transition duration-700"
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 66vw"
               />
-              {/* Hover overlay — slides up from bottom */}
+              {/* Hover overlay */}
               <div className="absolute inset-0 bg-primary/80 opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col justify-end p-8">
                 <span className="text-accent text-xs font-bold uppercase tracking-widest mb-2 transform translate-y-4 group-hover:translate-y-0 transition duration-500 delay-75">
                   {project.category}
@@ -97,12 +98,12 @@ export default function ProjectsGallery() {
 
         {/* Mobile CTA */}
         <div className="mt-8 text-center md:hidden">
-          <a
-            href="#contact"
+          <Link
+            href="/projects"
             className="inline-flex items-center gap-2 text-primary font-bold hover:text-accent transition"
           >
             View All Projects <ArrowRight className="w-5 h-5" />
-          </a>
+          </Link>
         </div>
       </div>
     </section>
